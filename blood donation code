@@ -1,0 +1,913 @@
+# Install Required Libraries
+!pip install pandas
+!pip install matplotlib
+!pip install joblib
+
+# Import Libraries
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Read Dataset
+df = pd.read_csv(r"C:\project\blood_donation-selected-columns.csv")
+
+# Display Dataset
+df
+
+# First 10 Records
+df.head(10)
+
+# Last 10 Records
+df.tail(10)
+
+# Random 10 Records
+df.sample(10)
+
+# Statistical Information
+df.describe()
+
+# Dataset Type
+type(df)
+
+# Dataset Information
+df.info()
+
+# Column Names
+df.columns
+
+# Shape of Dataset
+df.shape
+
+# ------------------------------------------------
+# Select Only Required Columns
+# ------------------------------------------------
+
+df = df[['Gender',
+         'Age',
+         'Blood_Group',
+         'Weight_kg',
+         'Hemoglobin_g_dL',
+         'Eligible_for_Donation']]
+
+df
+
+# Check Updated Columns
+df.columns
+
+# ===========================================
+# Retrieve Single Column
+# ===========================================
+
+df['Gender']
+
+df['Age']
+
+df['Blood_Group']
+
+df['Weight_kg']
+
+df['Hemoglobin_g_dL']
+
+df['Eligible_for_Donation']
+
+# ===========================================
+# Retrieve Multiple Columns
+# ===========================================
+
+df[['Gender',
+    'Age',
+    'Blood_Group',
+    'Weight_kg']]
+
+# ===========================================
+# Unique Values
+# ===========================================
+
+df['Gender'].unique()
+
+df['Blood_Group'].unique()
+
+df['Eligible_for_Donation'].unique()
+
+# ===========================================
+# Unique Values of Every Column
+# ===========================================
+
+for col in df.columns:
+    print("Column :", col)
+    print(df[col].unique())
+    print("----------------------------")
+
+# ===========================================
+# Value Counts
+# ===========================================
+
+df['Gender'].value_counts()
+
+df['Blood_Group'].value_counts()
+
+df['Eligible_for_Donation'].value_counts()
+
+# Value Count for Every Column
+
+for col in df.columns:
+    print("Column :", col)
+    print(df[col].value_counts())
+    print("----------------------------")
+
+# ===========================================
+# Eligible Donors
+# ===========================================
+
+df[df['Eligible_for_Donation'] == 'Yes']
+
+# ===========================================
+# Not Eligible Donors
+# ===========================================
+
+df[df['Eligible_for_Donation'] == 'No']
+
+# ===========================================
+# Age Distribution of Eligible Donors
+# ===========================================
+
+x = df[df['Eligible_for_Donation']=='Yes']['Age']
+
+plt.figure(figsize=(8,6),dpi=100)
+
+plt.hist(x,
+         bins=[18,25,35,45,55,65],
+         color='green')
+
+plt.title("Age Distribution of Eligible Donors")
+
+plt.xlabel("Age")
+
+plt.ylabel("Number of Donors")
+
+plt.show()
+
+# ===========================================
+# Blood Group Distribution
+# ===========================================
+
+x = df['Blood_Group'].value_counts()
+
+plt.figure(figsize=(8,6),dpi=100)
+
+plt.pie(x.values,
+        labels=x.index,
+        autopct="%1.1f%%")
+
+plt.title("Blood Group Distribution")
+
+plt.legend(x.index)
+
+plt.show()
+
+# ===========================================
+# Male and Female Eligible Donors
+# ===========================================
+
+male = df[(df['Gender']=='Male') &
+          (df['Eligible_for_Donation']=='Yes')].shape[0]
+
+female = df[(df['Gender']=='Female') &
+            (df['Eligible_for_Donation']=='Yes')].shape[0]
+
+plt.figure(figsize=(6,5),dpi=100)
+
+plt.bar(['Male','Female'],
+        [male,female],
+        color=['blue','pink'])
+
+plt.title("Eligible Donors by Gender")
+
+plt.xlabel("Gender")
+
+plt.ylabel("Count")
+
+plt.show()
+
+# ===========================================
+# More Data Analysis
+# ===========================================
+
+# Return Gender, Age and Blood Group of Eligible Donors
+
+df[df['Eligible_for_Donation']=='Yes'][['Gender','Age','Blood_Group']]
+
+# ===========================================
+# Weight Distribution of Eligible Donors
+# ===========================================
+
+x=df[df['Eligible_for_Donation']=='Yes']['Weight_kg']
+
+plt.figure(figsize=(8,6),dpi=100)
+
+plt.hist(x,
+         bins=[40,50,60,70,80,90,100],
+         color='orange')
+
+plt.title("Weight Distribution of Eligible Donors")
+
+plt.xlabel("Weight (kg)")
+
+plt.ylabel("Number of Donors")
+
+plt.show()
+
+# ===========================================
+# Hemoglobin Distribution
+# ===========================================
+
+x=df[df['Eligible_for_Donation']=='Yes']['Hemoglobin_g_dL']
+
+plt.figure(figsize=(8,6),dpi=100)
+
+plt.hist(x,
+         bins=[8,10,12,14,16,18],
+         color='purple')
+
+plt.title("Hemoglobin Distribution of Eligible Donors")
+
+plt.xlabel("Hemoglobin (g/dL)")
+
+plt.ylabel("Number of Donors")
+
+plt.show()
+
+# ===========================================
+# Male and Female Blood Group Analysis
+# ===========================================
+
+male=df[df['Gender']=='Male']['Blood_Group'].value_counts()
+
+female=df[df['Gender']=='Female']['Blood_Group'].value_counts()
+
+plt.figure(figsize=(9,6),dpi=100)
+
+plt.bar(male.index,
+        male.values,
+        color='blue')
+
+plt.title("Blood Groups of Male Donors")
+
+plt.xlabel("Blood Group")
+
+plt.ylabel("Count")
+
+plt.show()
+
+plt.figure(figsize=(9,6),dpi=100)
+
+plt.bar(female.index,
+        female.values,
+        color='red')
+
+plt.title("Blood Groups of Female Donors")
+
+plt.xlabel("Blood Group")
+
+plt.ylabel("Count")
+
+plt.show()
+
+# ===========================================
+# Eligible Donors by Blood Group
+# ===========================================
+
+x=df[df['Eligible_for_Donation']=='Yes']['Blood_Group'].value_counts()
+
+plt.figure(figsize=(8,6),dpi=100)
+
+plt.pie(x.values,
+        labels=x.index,
+        autopct='%1.1f%%')
+
+plt.legend(x.index)
+
+plt.title("Eligible Donors by Blood Group")
+
+plt.show()
+
+# ===========================================
+# Return Weight and Hemoglobin
+# ===========================================
+
+df[df['Eligible_for_Donation']=='Yes'][['Weight_kg',
+                                        'Hemoglobin_g_dL',
+                                        'Age',
+                                        'Gender']]
+
+# ===========================================
+# Scatter Plot
+# ===========================================
+
+x=df[df['Eligible_for_Donation']=='Yes']
+
+plt.figure(figsize=(8,5),dpi=100)
+
+plt.scatter(x['Age'],
+            x['Weight_kg'],
+            marker='o')
+
+plt.scatter(x['Age'],
+            x['Hemoglobin_g_dL'],
+            marker='*')
+
+plt.legend(['Weight','Hemoglobin'])
+
+plt.title("Weight and Hemoglobin with Respect to Age")
+
+plt.xlabel("Age")
+
+plt.ylabel("Weight / Hemoglobin")
+
+plt.show()
+
+# ===========================================
+# Minimum and Maximum Age
+# ===========================================
+
+min_age=df[df['Eligible_for_Donation']=='Yes']['Age'].min()
+
+max_age=df[df['Eligible_for_Donation']=='Yes']['Age'].max()
+
+print("Minimum Age :",min_age)
+
+print("Maximum Age :",max_age)
+
+# ===========================================
+# Minimum and Maximum Weight
+# ===========================================
+
+min_weight=df[df['Eligible_for_Donation']=='Yes']['Weight_kg'].min()
+
+max_weight=df[df['Eligible_for_Donation']=='Yes']['Weight_kg'].max()
+
+print("Minimum Weight :",min_weight)
+
+print("Maximum Weight :",max_weight)
+
+# ===========================================
+# Minimum and Maximum Hemoglobin
+# ===========================================
+
+min_hb=df[df['Eligible_for_Donation']=='Yes']['Hemoglobin_g_dL'].min()
+
+max_hb=df[df['Eligible_for_Donation']=='Yes']['Hemoglobin_g_dL'].max()
+
+print("Minimum Hemoglobin :",min_hb)
+
+print("Maximum Hemoglobin :",max_hb)
+
+# ===========================================
+# Eligible Male Donors
+# ===========================================
+
+df[(df['Gender']=='Male') &
+   (df['Eligible_for_Donation']=='Yes')]
+
+# ===========================================
+# Eligible Female Donors
+# ===========================================
+
+df[(df['Gender']=='Female') &
+   (df['Eligible_for_Donation']=='Yes')]
+
+# ===========================================
+# Donors with Weight >= 50 and Hemoglobin >= 12
+# ===========================================
+
+df[(df['Weight_kg']>=50) &
+   (df['Hemoglobin_g_dL']>=12)][['Gender',
+                                 'Age',
+                                 'Blood_Group',
+                                 'Weight_kg',
+                                 'Hemoglobin_g_dL',
+                                 'Eligible_for_Donation']]
+
+# ===========================================
+# PREPROCESSING
+# ===========================================
+
+# Check Missing Values
+
+df.isna()
+
+df.isna().sum()
+
+df.isnull().sum()
+
+# ===========================================
+# Fill Missing Values
+# ===========================================
+
+# Fill Weight with Mean
+
+m = df['Weight_kg'].mean()
+
+df['Weight_kg'].fillna(m, inplace=True)
+
+# Fill Hemoglobin with Mean
+
+m = df['Hemoglobin_g_dL'].mean()
+
+df['Hemoglobin_g_dL'].fillna(m, inplace=True)
+
+# Check Again
+
+df.isnull().sum()
+
+# ===========================================
+# Indexing using loc and iloc
+# ===========================================
+
+df.loc[3]
+
+df.iloc[3]
+
+df.loc[[2,5,8]]
+
+df.iloc[[2,5,8]]
+
+# Single Value
+
+df.loc[1,'Age']
+
+df.loc[1,'Weight_kg']
+
+df.iloc[1,1]
+
+df.iloc[1,3]
+
+# Row and Column Slicing
+
+df.loc[2:5,'Gender':'Weight_kg']
+
+df.iloc[2:6,0:4]
+
+df.loc[3:7,'Blood_Group':'Hemoglobin_g_dL']
+
+df.iloc[3:8,2:5]
+
+# ===========================================
+# Only Row Slicing
+# ===========================================
+
+df.iloc[5:10]
+
+df.loc[5:9]
+
+# ===========================================
+# Only Column Slicing
+# ===========================================
+
+df.loc[:,'Gender':'Weight_kg']
+
+df.iloc[:,0:5]
+
+# ===========================================
+# Dataset Information
+# ===========================================
+
+df.info()
+
+df
+
+# ===========================================
+# Label Encoding
+# ===========================================
+
+from sklearn.preprocessing import LabelEncoder
+
+lb_gender = LabelEncoder()
+
+lb_blood = LabelEncoder()
+
+lb_target = LabelEncoder()
+
+# Gender
+
+df['Gender'] = lb_gender.fit_transform(df['Gender'])
+
+# Blood Group
+
+df['Blood_Group'] = lb_blood.fit_transform(df['Blood_Group'])
+
+# Target Column
+
+df['Eligible_for_Donation'] = lb_target.fit_transform(df['Eligible_for_Donation'])
+
+df.head()
+
+# ===========================================
+# Check Encoded Values
+# ===========================================
+
+df['Gender'].unique()
+
+df['Blood_Group'].unique()
+
+df['Eligible_for_Donation'].unique()
+
+# ===========================================
+# Features and Target
+# ===========================================
+
+x = df.drop('Eligible_for_Donation',axis=1)
+
+x
+
+y = df['Eligible_for_Donation']
+
+y
+
+# ===========================================
+# Train Test Split
+# ===========================================
+
+from sklearn.model_selection import train_test_split
+
+x_train,x_test,y_train,y_test = train_test_split(
+    x,
+    y,
+    test_size=0.20,
+    random_state=42
+)
+
+print(x_train.shape)
+
+print(x_test.shape)
+
+print(y_train.shape)
+
+print(y_test.shape)
+
+print(x.shape)
+
+print(y.shape)
+
+# ===========================================
+# LOGISTIC REGRESSION
+# ===========================================
+
+from sklearn.linear_model import LogisticRegression
+
+# Model Building
+
+LR = LogisticRegression()
+
+# Training the Model
+
+LR.fit(x_train, y_train)
+
+# Testing the Model
+
+predicted_result = LR.predict(x_test)
+
+# First 10 Predicted Values
+
+predicted_result[:10]
+
+# First 10 Actual Values
+
+y_test.iloc[:10]
+
+# ===========================================
+# Model Evaluation
+# ===========================================
+
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+accuracy = accuracy_score(y_test, predicted_result)
+
+print("Logistic Regression Accuracy :", accuracy)
+
+cm = confusion_matrix(y_test, predicted_result)
+
+!pip install seaborn
+!pip show seaborn
+
+import seaborn as sns
+
+plt.figure(figsize=(4,4), dpi=100)
+
+plt.title("Confusion Matrix for Logistic Regression")
+
+sns.heatmap(cm,
+            annot=True,
+            fmt='d')
+
+plt.xlabel("Predicted Value")
+
+plt.ylabel("Actual Value")
+
+plt.show()
+
+# ===========================================
+# DECISION TREE CLASSIFIER
+# ===========================================
+
+from sklearn.tree import DecisionTreeClassifier
+
+dt = DecisionTreeClassifier()
+
+# Training
+
+dt.fit(x_train, y_train)
+
+# Prediction
+
+predicted_result = dt.predict(x_test)
+
+predicted_result[:10]
+
+y_test.iloc[:10]
+
+# Accuracy
+
+accuracy = accuracy_score(y_test, predicted_result)
+
+print("Decision Tree Accuracy :", accuracy)
+
+# Confusion Matrix
+
+cm = confusion_matrix(y_test, predicted_result)
+
+plt.figure(figsize=(4,4), dpi=100)
+
+sns.heatmap(cm,
+            annot=True,
+            fmt='d')
+
+plt.title("Confusion Matrix for Decision Tree")
+
+plt.xlabel("Predicted Value")
+
+plt.ylabel("Actual Value")
+
+plt.show()
+
+# ===========================================
+# RANDOM FOREST CLASSIFIER
+# ===========================================
+
+from sklearn.ensemble import RandomForestClassifier
+
+rf = RandomForestClassifier()
+
+# Training
+
+rf.fit(x_train, y_train)
+
+# Prediction
+
+predicted_result = rf.predict(x_test)
+
+predicted_result[:10]
+
+y_test.iloc[:10]
+
+# Accuracy
+
+accuracy = accuracy_score(y_test, predicted_result)
+
+print("Random Forest Accuracy :", accuracy)
+
+# Confusion Matrix
+
+cm = confusion_matrix(y_test, predicted_result)
+
+plt.figure(figsize=(4,4), dpi=100)
+
+sns.heatmap(cm,
+            annot=True,
+            fmt='d')
+
+plt.title("Confusion Matrix for Random Forest")
+
+plt.xlabel("Predicted Value")
+
+plt.ylabel("Actual Value")
+
+plt.show()
+
+# ===========================================
+# SUPPORT VECTOR MACHINE
+# ===========================================
+
+from sklearn.svm import SVC
+
+sv = SVC()
+
+# Training
+
+sv.fit(x_train, y_train)
+
+# Prediction
+
+predicted_result = sv.predict(x_test)
+
+predicted_result[:10]
+
+y_test.iloc[:10]
+
+# Accuracy
+
+accuracy = accuracy_score(y_test, predicted_result)
+
+print("SVM Accuracy :", accuracy)
+
+# Confusion Matrix
+
+cm = confusion_matrix(y_test, predicted_result)
+
+plt.figure(figsize=(4,4), dpi=100)
+
+sns.heatmap(cm,
+            annot=True,
+            fmt='d')
+
+plt.title("Confusion Matrix for SVM")
+
+plt.xlabel("Predicted Value")
+
+plt.ylabel("Actual Value")
+
+plt.show()	
+
+# ===========================================
+# CHECK CLASS DISTRIBUTION
+# ===========================================
+
+print("Class Distribution:")
+print(y_train.value_counts())
+
+# ===========================================
+# APPLY SMOTE (OPTIONAL)
+# ===========================================
+
+!pip install imbalanced-learn
+!pip show imbalanced-learn
+
+from imblearn.over_sampling import SMOTE
+
+sm = SMOTE(random_state=42)
+
+print("Shape Before SMOTE")
+print(x_train.shape)
+print(y_train.shape)
+
+x_train, y_train = sm.fit_resample(x_train, y_train)
+
+print("Shape After SMOTE")
+print(x_train.shape)
+print(y_train.shape)
+
+print(y_train.value_counts())
+
+# ===========================================
+# TRAIN BEST MODEL
+# ===========================================
+
+from sklearn.ensemble import RandomForestClassifier
+
+rf = RandomForestClassifier(random_state=42)
+
+rf.fit(x_train, y_train)
+
+predicted_result = rf.predict(x_test)
+
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+accuracy = accuracy_score(y_test, predicted_result)
+
+print("Random Forest Accuracy :", accuracy)
+
+cm = confusion_matrix(y_test, predicted_result)
+
+plt.figure(figsize=(5,5), dpi=100)
+
+sns.heatmap(cm,
+            annot=True,
+            fmt='d')
+
+plt.title("Confusion Matrix for Random Forest")
+
+plt.xlabel("Predicted Value")
+
+plt.ylabel("Actual Value")
+
+plt.show()
+
+# ===========================================
+# SAVE MODEL
+# ===========================================
+
+import pickle
+
+with open("blood_donation_rf_model.pkl","wb") as f:
+    pickle.dump(rf,f)
+
+with open("gender_encoder.pkl","wb") as f:
+    pickle.dump(lb_gender,f)
+
+with open("blood_group_encoder.pkl","wb") as f:
+    pickle.dump(lb_blood,f)
+
+with open("target_encoder.pkl","wb") as f:
+    pickle.dump(lb_target,f)
+
+print("Model Saved Successfully")
+
+# ===========================================
+# LOAD MODEL
+# ===========================================
+
+with open("blood_donation_rf_model.pkl","rb") as f:
+    model = pickle.load(f)
+
+with open("gender_encoder.pkl","rb") as f:
+    lb_gender = pickle.load(f)
+
+with open("blood_group_encoder.pkl","rb") as f:
+    lb_blood = pickle.load(f)
+
+with open("target_encoder.pkl","rb") as f:
+    lb_target = pickle.load(f)
+
+# ===========================================
+# PREDICTION FUNCTION
+# ===========================================
+
+def predict_blood_donation_eligibility(
+        gender='Male',
+        age=25,
+        blood_group='O+',
+        weight=65,
+        hemoglobin=14):
+
+    gender = lb_gender.transform([gender])[0]
+
+    blood_group = lb_blood.transform([blood_group])[0]
+
+    data = [[gender,
+             age,
+             blood_group,
+             weight,
+             hemoglobin]]
+
+    result = model.predict(data)
+
+    prediction = lb_target.inverse_transform(result)
+
+    if prediction[0] == "Yes":
+        return "Person is Eligible for Blood Donation"
+
+    else:
+        return "Person is NOT Eligible for Blood Donation"
+
+# ===========================================
+# TEST FUNCTION
+# ===========================================
+
+print(predict_blood_donation_eligibility())
+
+# ===========================================
+# USER INPUT
+# ===========================================
+
+gender = input("Enter Gender (Male/Female): ")
+
+age = int(input("Enter Age: "))
+
+blood_group = input("Enter Blood Group (A+, A-, B+, B-, AB+, AB-, O+, O-): ")
+
+weight = float(input("Enter Weight (kg): "))
+
+hemoglobin = float(input("Enter Hemoglobin (g/dL): "))
+
+result = predict_blood_donation_eligibility(
+            gender,
+            age,
+            blood_group,
+            weight,
+            hemoglobin)
+
+print(result)
+
+# ===========================================
+# CHECK PYTHON VERSION
+# ===========================================
+
+!python --version
+
+# ===========================================
+# SAVE REQUIREMENTS
+# ===========================================
+
+!pip freeze > requirements.txt
+
+
+
